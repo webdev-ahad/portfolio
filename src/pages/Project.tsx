@@ -1,22 +1,17 @@
 import { ExternalLink, Github } from "lucide-react";
-import { motion } from "framer-motion";
 import { Container } from "../components/Container";
+import { Reveal } from "../components/Reveal";
 import { portfolio } from "../data/portfolio";
 
 export default function Project() {
   return (
-    <section id="projects" className="relative overflow-hidden py-16 md:py-20">
+    <section id="projects" className="below-fold-section relative overflow-hidden py-16 md:py-20">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-violet-500/[0.06] blur-3xl" />
       </div>
 
       <Container className="relative">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
+        <Reveal index={0}>
           <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium tracking-wide text-emerald-200">
@@ -26,42 +21,47 @@ export default function Project() {
                 Selected Projects
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-                Polished frontend builds with responsive UI, reusable components, and modern development practices.
+                Polished frontend builds with responsive UI, reusable components, and modern
+                development practices.
               </p>
             </div>
             <a
               href="https://github.com/webdev-ahad"
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-semibold text-white transition duration-300 hover:border-emerald-300/30 hover:bg-white/[0.08]"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-semibold text-white transition-colors duration-200 hover:border-emerald-300/30 hover:bg-white/[0.08]"
             >
               View all projects <ExternalLink className="h-4 w-4" />
             </a>
           </div>
+        </Reveal>
 
-          <div
-            className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-2"
-          >
-            {portfolio.projects.map((p, i) => (
-              <motion.article
-                key={p.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-950/60 shadow-lg shadow-black/15 transition duration-300 hover:-translate-y-1.5 hover:border-emerald-400/35 hover:shadow-2xl hover:shadow-emerald-500/[0.1]"
-              >
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/[0.04] blur-2xl transition duration-500 group-hover:bg-emerald-500/10" />
-                <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-emerald-500/10 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+        <div className="grid items-stretch gap-6 md:grid-cols-2">
+          {portfolio.projects.map((p, i) => (
+            <Reveal key={p.title} index={i} className="flex">
+              <article className="gpu-card group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-950/60 shadow-lg shadow-black/15 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-emerald-400/35">
+                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/[0.04] blur-2xl" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-emerald-500/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 {p.imageUrl ? (
                   <div className="relative flex aspect-[1.9/1] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.08),rgba(2,6,23,0.92)_55%)]">
                     <img
                       src={p.imageUrl}
                       alt={`${p.title} preview`}
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                      className={[
+                        "h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]",
+                        p.darkOverlay ? "brightness-[0.85]" : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                       loading="lazy"
                       decoding="async"
                     />
+                    {p.darkOverlay ? (
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-slate-950/45"
+                        aria-hidden
+                      />
+                    ) : null}
                   </div>
                 ) : (
                   <div
@@ -91,22 +91,34 @@ export default function Project() {
                     {p.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition group-hover:border-emerald-300/20 group-hover:bg-emerald-300/[0.06]"
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors duration-200 group-hover:border-emerald-300/20 group-hover:bg-emerald-300/[0.06]"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
 
-                  {p.highlights?.length ? (
+                  {p.highlightsLine ? (
+                    <div className="mt-4 space-y-1.5 rounded-2xl border border-white/10 bg-slate-950/45 px-3.5 py-3 text-xs leading-relaxed">
+                      <p className="text-slate-300">
+                        <span className="font-semibold text-emerald-200">Highlights:</span>{" "}
+                        {p.highlightsLine}
+                      </p>
+                      {p.hardestPart ? (
+                        <p className="text-slate-400">
+                          <span className="font-semibold text-slate-200">Hardest part:</span>{" "}
+                          {p.hardestPart}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : p.highlights?.length ? (
                     <ul className="mt-4 space-y-2 text-xs text-slate-300">
                       {p.highlights.slice(0, 3).map((h) => (
                         <li key={h} className="flex gap-2.5 leading-snug">
                           <span
-                            className={`mt-1.5 h-1 w-1 shrink-0 rounded-full shadow-[0_0_6px] ${i % 2 === 0
-                              ? "bg-emerald-400 shadow-emerald-400/40"
-                              : "bg-violet-400 shadow-violet-400/40"
-                              }`}
+                            className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${
+                              i % 2 === 0 ? "bg-emerald-400" : "bg-violet-400"
+                            }`}
                             aria-hidden
                           />
                           <span>{h}</span>
@@ -125,8 +137,8 @@ export default function Project() {
                       <a
                         href={p.liveUrl}
                         target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-3 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/10 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-200 hover:shadow-emerald-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-3 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-emerald-200"
                       >
                         Live Demo <ExternalLink className="h-4 w-4" />
                       </a>
@@ -135,18 +147,18 @@ export default function Project() {
                       <a
                         href={p.codeUrl}
                         target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-emerald-300/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-semibold text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-emerald-300/30 hover:bg-white/10"
                       >
-                        Source Code <Github className="h-4 w-4" />
+                        Code <Github className="h-4 w-4" />
                       </a>
                     ) : null}
                   </div>
                 </div>
-              </motion.article>
-            ))}
-          </div>
-        </motion.div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </Container>
     </section>
   );

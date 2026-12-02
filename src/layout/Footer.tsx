@@ -1,17 +1,20 @@
-import { Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
-import { routes } from "../routes";
+import { scrollToSection } from "../utils/scrollToSection";
 
 const sectionLinks = [
-  { to: routes.home, label: "Home" },
-  { to: routes.about, label: "About" },
-  { to: routes.projects, label: "Projects" },
-  { to: routes.skills, label: "Skills" },
-  { to: routes.highlights, label: "Highlights" },
-  { to: routes.contact, label: "Contact" },
+  { sectionId: "home", label: "Home" },
+  { sectionId: "about", label: "About" },
+  { sectionId: "projects", label: "Projects" },
+  { sectionId: "skills", label: "Skills" },
+  { sectionId: "stats", label: "Highlights" },
+  { sectionId: "contact", label: "Contact" },
 ] as const;
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
   return (
     <footer className="relative border-t border-white/10 bg-slate-950">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/25 to-transparent" />
@@ -29,10 +32,15 @@ export default function Footer() {
               Sections
             </div>
             <div className="mt-3 grid gap-2 text-sm">
-              {sectionLinks.map(({ to, label }) => (
-                <Link key={to} to={to} className="text-slate-400 hover:text-white">
+              {sectionLinks.map(({ sectionId, label }) => (
+                <button
+                  key={sectionId}
+                  type="button"
+                  onClick={() => scrollToSection(sectionId, pathname, navigate)}
+                  className="cursor-pointer text-left text-slate-400 transition-colors duration-200 hover:text-white"
+                >
                   {label}
-                </Link>
+                </button>
               ))}
             </div>
           </div>
@@ -42,7 +50,13 @@ export default function Footer() {
             </div>
             <div className="mt-3 grid gap-2 text-sm">
               {portfolio.socials.map((s) => (
-                <a key={s.label} href={s.href} className="text-slate-400 hover:text-white">
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 transition-colors duration-200 hover:text-white"
+                >
                   {s.label}
                 </a>
               ))}
@@ -53,13 +67,15 @@ export default function Footer() {
         <div className="md:text-right">
           <a
             href={portfolio.resumeUrl}
-            download="Ahad-Suleman-Resume.pdf"
-            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10"
+            download="ahad_suleman_resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10"
           >
-            Download resume
+            Download CV
           </a>
-          <div className="mt-4 text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} {portfolio.name}. All rights reserved.
+          <div className="mt-4 text-xs text-slate-400">
+            Built with React + Tailwind - Copyright 2026 Ahad Suleman
           </div>
         </div>
       </div>

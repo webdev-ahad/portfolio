@@ -6,7 +6,12 @@ type UseInViewOptions = IntersectionObserverInit & {
 };
 
 export default function useInView<T extends Element>(options: UseInViewOptions = {}) {
-  const { once, ...observerOptions } = options;
+  const {
+    once = true,
+    threshold = 0.15,
+    root = null,
+    rootMargin = "0px 0px -50px 0px",
+  } = options;
   const [isInView, setIsInView] = useState(false);
   const ref = useRef<T | null>(null);
 
@@ -14,18 +19,19 @@ export default function useInView<T extends Element>(options: UseInViewOptions =
     const el = ref.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        setIsInView(true);
-        if (once) observer.unobserve(el);
-      }
-    }, observerOptions);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setIsInView(true);
+          if (once) observer.unobserve(el);
+        }
+      },
+      { threshold, root, rootMargin },
+    );
 
     observer.observe(el);
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [once, observerOptions.root, observerOptions.rootMargin, observerOptions.threshold]);
+  }, [once, root, rootMargin, threshold]);
 
   return [ref, isInView] as const;
 }
-

@@ -1,13 +1,16 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/** Scrolls to top when the route path changes (single-page sections vs full home). */
+/** Scrolls to top when the route path changes unless navigating to a specific section. */
 export function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const scrollTo = (state as { scrollTo?: string } | null)?.scrollTo;
+    if (!scrollTo) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, state]);
 
   return null;
 }
