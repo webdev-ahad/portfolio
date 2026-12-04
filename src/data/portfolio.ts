@@ -180,15 +180,26 @@ export const portfolio = {
       hardestPart: "Chart data + dark/light theme sync.",
     },
     {
-      title: "Lawyer Booking System",
+      title: "TaskFlow",
       description:
-        "Responsive lawyer booking website with clean sections, smooth browsing, and a focused layout.",
-      imageUrl: "/projects/lawyer-website.png",
-      darkOverlay: true,
-      tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP"],
-      codeUrl: "https://github.com/webdev-ahad/lawyer-booking-system",
-      highlights: ["Clean layout", "Booking-focused flow", "Responsive sections"],
+        "Team task management dashboard with Kanban drag & drop, Board / List / Calendar views, real stats, team assignment, and dark mode.",
+      imageUrl: "/projects/taskflow.png",
+      tags: ["React", "TypeScript", "Tailwind", "localStorage"],
+      liveUrl: "https://taskflow-plum-five.vercel.app",
+      codeUrl: "https://github.com/webdev-ahad/taskflow",
+      highlightsLine: "Kanban drag & drop, Board / List / Calendar, Real stats from data, Dark mode",
+      hardestPart: "Drag & drop state + keeping all stats in sync with localStorage.",
     },
+    // {
+    //   title: "Lawyer Booking System",
+    //   description:
+    //     "Responsive lawyer booking website with clean sections, smooth browsing, and a focused layout.",
+    //   imageUrl: "/projects/lawyer-website.png",
+    //   darkOverlay: true,
+    //   tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP"],
+    //   codeUrl: "https://github.com/webdev-ahad/lawyer-booking-system",
+    //   highlights: ["Clean layout", "Booking-focused flow", "Responsive sections"],
+    // },
   ] satisfies Project[],
   experience: [
     {
